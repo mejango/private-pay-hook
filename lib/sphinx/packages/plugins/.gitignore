@@ -1,0 +1,18 @@
+.env*
+.deployed
+artifacts
+cache
+deployments/
+
+# Compiler files
+forge-cache/
+out/
+
+# Typescript
+dist/
+tsconfig.tsbuildinfo
+
+node_modules/@sphinx-labs
+.openzeppelin/*
+
+broadcast/

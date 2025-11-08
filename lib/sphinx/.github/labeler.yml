@@ -1,0 +1,11 @@
+ci:
+  - any: ['.github/**/*']
+
+contracts:
+  - any: ['packages/contracts/**/*']
+
+core:
+  - any: ['packages/core/**/*']
+
+plugins:
+  - any: ['packages/plugins/**/*']

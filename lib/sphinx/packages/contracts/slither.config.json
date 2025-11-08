@@ -1,0 +1,10 @@
+{
+  "detectors_to_exclude": "assembly-usage,low-level-calls,naming-convention,solc-version",
+  "exclude_optimization": true,
+  "exclude_informational": true,
+  "solc_disable_warnings": false,
+  "disable_color": false,
+  "exclude_dependencies": true,
+  "filter_paths": "test,node_modules,contracts/foundry",
+  "foundry_out_directory": "out"
+}

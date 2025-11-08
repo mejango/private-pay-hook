@@ -1,0 +1,64 @@
+{
+  "name": "@sphinx-labs/core",
+  "version": "0.26.0",
+  "description": "Sphinx core library",
+  "main": "dist/index",
+  "types": "dist/index",
+  "files": [
+    "dist/*"
+  ],
+  "scripts": {
+    "start": "ts-node ./src/index.ts",
+    "build": "yarn build:ts",
+    "build:ts": "tsc -p ./tsconfig.json",
+    "clean": "rimraf dist/ ./tsconfig.tsbuildinfo",
+    "test:coverage": "yarn test",
+    "test": "npx mocha --require ts-node/register --timeout 100000 'test/**/*.ts'",
+    "lint": "yarn lint:fix && yarn lint:check",
+    "lint:fix": "yarn lint:ts:fix",
+    "lint:check": "yarn lint:ts:check",
+    "lint:ts:fix": "yarn lint:ts:check --fix",
+    "lint:ts:check": "eslint . --max-warnings=0",
+    "pre-commit": "lint-staged",
+    "deploy": "npx hardhat deploy-system",
+    "sync:rpc": "infisical export --path='/RPC' --env=dev >> .env"
+  },
+  "homepage": "https://github.com/sphinx-labs/sphinx/tree/main/packages/core#readme",
+  "license": "MIT",
+  "author": "Kelvin Fichter",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/smartcontracts/sphinx.git"
+  },
+  "dependencies": {
+    "@amplitude/node": "^1.10.2",
+    "@eth-optimism/common-ts": "^0.7.1",
+    "@ethersproject/bignumber": "^5.7.0",
+    "@nomicfoundation/hardhat-ethers": "^3.0.4",
+    "@nomicfoundation/hardhat-verify": "^2.0.2",
+    "@openzeppelin/hardhat-upgrades": "^1.22.1",
+    "@openzeppelin/merkle-tree": "1.0.5",
+    "@sphinx-labs/contracts": "^0.23.0",
+    "axios": "^1.4.0",
+    "chalk": "^4.1.2",
+    "core-js": "^3.27.1",
+    "dotenv": "^16.0.3",
+    "ethers": "^6.7.0",
+    "fs": "^0.0.1-security",
+    "handlebars": "^4.7.7",
+    "insight": "^0.11.1",
+    "merkletreejs": "^0.2.18",
+    "ora": "^5.4.1",
+    "semver": "^7.3.8",
+    "solidity-ast": "^0.4.45",
+    "undici": "^5.21.1",
+    "yesno": "^0.4.0"
+  },
+  "devDependencies": {
+    "@types/sinon": "^17.0.2",
+    "chai": "^4.3.8",
+    "sinon": "^17.0.1",
+    "sinon-chai": "^3.7.0",
+    "hardhat": "2.20.1"
+  }
+}
