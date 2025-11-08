@@ -62,7 +62,7 @@ contract JBPrivacyHook is JBPermissioned, ERC2771Context, IJBPrivacyHook {
     IJBTokens public immutable override TOKENS;
 
     /// @notice The ZK proof verifier contract.
-    IVerifier public immutable override verifier;
+    IVerifier public immutable override VERIFIER;
 
     //*********************************************************************//
     // --------------------- public stored properties -------------------- //
@@ -140,14 +140,14 @@ contract JBPrivacyHook is JBPermissioned, ERC2771Context, IJBPrivacyHook {
     /// @param permissions The permissions contract.
     /// @param projects The project registry.
     /// @param tokens The token registry.
-    /// @param verifier_ The ZK proof verifier contract.
+    /// @param _VERIFIER The ZK proof verifier contract.
     /// @param trustedForwarder A trusted forwarder of transactions to this contract.
     constructor(
         IJBDirectory directory,
         IJBPermissions permissions,
         IJBProjects projects,
         IJBTokens tokens,
-        IVerifier verifier_,
+        IVerifier _VERIFIER,
         address trustedForwarder
     )
         JBPermissioned(permissions)
@@ -156,7 +156,7 @@ contract JBPrivacyHook is JBPermissioned, ERC2771Context, IJBPrivacyHook {
         DIRECTORY = directory;
         PROJECTS = projects;
         TOKENS = tokens;
-        verifier = verifier_;
+        VERIFIER = _VERIFIER;
 
         // Precompute and store zeros: zero[i] = hashLeftRight(zero[i-1], zero[i-1])
         // These are shared across all projects to save gas
@@ -460,7 +460,7 @@ contract JBPrivacyHook is JBPermissioned, ERC2771Context, IJBPrivacyHook {
             0 // refund (not used, set to 0)
         ];
 
-        if (!verifier.verifyProof(proof, input)) {
+        if (!VERIFIER.verifyProof(proof, input)) {
             revert JBPrivacyHook_InvalidMerkleProof();
         }
 

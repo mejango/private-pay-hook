@@ -27,7 +27,7 @@ interface IJBPrivacyHook is IJBPayHook, IJBRulesetDataHook {
     function DIRECTORY() external view returns (IJBDirectory);
     function PROJECTS() external view returns (IJBProjects);
     function TOKENS() external view returns (IJBTokens);
-    function verifier() external view returns (IVerifier);
+    function VERIFIER() external view returns (IVerifier);
 
     /// @notice Get the current Merkle root for a project
     function getMerkleRoot(uint256 projectId) external view returns (bytes32);
